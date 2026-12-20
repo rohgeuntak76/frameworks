@@ -14,7 +14,7 @@ metadata:
   annotations:
     "helm.sh/hook": test
   labels:
-    hpe-ezua/app: "vault"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- with .Values.server.extraLabels }}
     {{- toYaml . | nindent 4 }}

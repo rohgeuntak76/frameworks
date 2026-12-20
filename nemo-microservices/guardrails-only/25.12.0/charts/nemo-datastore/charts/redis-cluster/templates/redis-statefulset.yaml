@@ -10,7 +10,7 @@ metadata:
   name: {{ include "common.names.fullname" . }}
   namespace: {{ .Release.Namespace | quote }}
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "common.labels.standard" ( dict "customLabels" .Values.commonLabels "context" $ ) | nindent 4 }}
   {{- if .Values.commonAnnotations }}
@@ -29,7 +29,7 @@ spec:
   template:
     metadata:
       labels:
-        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         {{- include "common.labels.standard" ( dict "customLabels" $podLabels "context" $ ) | nindent 8 }}
         {{- if and .Values.metrics.enabled .Values.metrics.podLabels }}

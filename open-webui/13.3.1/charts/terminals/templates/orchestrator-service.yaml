@@ -4,7 +4,7 @@ metadata:
   name: {{ include "terminals.fullname" . }}-orchestrator
   namespace: {{ include "terminals.namespace" . }}
   labels:
-    hpe-ezua/app: "open-webui"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "terminals.orchestrator.labels" . | nindent 4 }}
 spec:

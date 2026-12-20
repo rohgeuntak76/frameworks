@@ -22,7 +22,7 @@ metadata:
   name: {{ include "tika-helm.fullname" . }}
   namespace: {{ include "tika-helm.namespace" . }}
   labels:
-    hpe-ezua/app: "open-webui"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "tika-helm.labels" . | nindent 4 }}
   annotations:

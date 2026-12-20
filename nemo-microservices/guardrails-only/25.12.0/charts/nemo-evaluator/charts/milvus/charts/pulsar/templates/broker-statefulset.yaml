@@ -24,7 +24,7 @@ metadata:
   name: "{{ template "pulsar.fullname" . }}-{{ .Values.broker.component }}"
   namespace: {{ template "pulsar.namespace" . }}
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "pulsar.standardLabels" . | nindent 4 }}
     component: {{ .Values.broker.component }}
@@ -41,7 +41,7 @@ spec:
   template:
     metadata:
       labels:
-        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         {{- include "pulsar.template.labels" . | nindent 8 }}
         component: {{ .Values.broker.component }}

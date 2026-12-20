@@ -5,7 +5,7 @@ kind: Service
 metadata:
   name: {{ template "milvus.querynode.fullname" . }}
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
 {{ include "milvus.labels" . | indent 4 }}
     component: "querynode"

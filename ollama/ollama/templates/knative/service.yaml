@@ -6,7 +6,7 @@ metadata:
   name: {{ include "ollama.fullname" . }}
   namespace: {{ include "ollama.namespace" . }}
   labels:
-    hpe-ezua/app: "ollama"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "ollama.labels" . | nindent 4 }}
   {{- with .Values.knative.annotations }}

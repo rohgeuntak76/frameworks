@@ -3,7 +3,7 @@ kind: Pod
 metadata:
   name: "{{ include "nemo-safe-synthesizer.fullname" . }}-test-connection"
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "nemo-safe-synthesizer.labels" . | nindent 4 }}
   annotations:

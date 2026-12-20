@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: {{ include "comfyui.fullname" . }}
   labels:
-    hpe-ezua/app: "comfyui"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "comfyui.labels" . | nindent 4 }}
 spec:

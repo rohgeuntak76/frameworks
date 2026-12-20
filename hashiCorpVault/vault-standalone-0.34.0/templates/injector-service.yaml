@@ -11,7 +11,7 @@ metadata:
   name: {{ template "vault.fullname" . }}-agent-injector-svc
   namespace: {{ include "vault.namespace" . }}
   labels:
-    hpe-ezua/app: "vault"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     app.kubernetes.io/name: {{ include "vault.name" . }}-agent-injector
     app.kubernetes.io/instance: {{ .Release.Name }}

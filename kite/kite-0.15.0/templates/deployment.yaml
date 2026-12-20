@@ -4,7 +4,7 @@ metadata:
   name: {{ include "kite.fullname" . }}
   namespace: {{ .Release.Namespace }}
   labels:
-    hpe-ezua/app: "kite"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "kite.labels" . | nindent 4 }}
 spec:
@@ -23,7 +23,7 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
-        hpe-ezua/app: "kite"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         {{- include "kite.labels" . | nindent 8 }}
         {{- with .Values.podLabels }}

@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: {{ include "langflow.fullname" . }}
   labels:
-    hpe-ezua/app: "langflow-ide"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     app: {{ template "langflow.name" . }}
     chart: {{ template "langflow.chart" . }}
@@ -26,7 +26,7 @@ kind: Service
 metadata:
   name: {{ include "langflow.fullname" . }}-backend
   labels:
-    hpe-ezua/app: "langflow-ide"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     app: {{ template "langflow.name" . }}
     chart: {{ template "langflow.chart" . }}

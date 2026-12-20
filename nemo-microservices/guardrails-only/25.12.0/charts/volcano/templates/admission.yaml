@@ -67,7 +67,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     app: volcano-admission
     {{- if .Values.custom.admission_labels }}
@@ -83,7 +83,7 @@ spec:
   template:
     metadata:
       labels:
-        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         app: volcano-admission
         {{- if .Values.custom.admission_podLabels }}
@@ -151,7 +151,7 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     app: volcano-admission
   name: {{ .Release.Name }}-admission-service
@@ -172,7 +172,7 @@ metadata:
   name: {{ .Release.Name }}-admission-init
   namespace: {{ .Release.Namespace }}
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     app: volcano-admission-init
     {{- if .Values.custom.admission_labels }}
@@ -183,7 +183,7 @@ spec:
   template:
     metadata:
       labels:
-        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
     spec:
       {{- if $admission_tolerations }}

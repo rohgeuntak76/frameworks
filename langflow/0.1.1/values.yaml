@@ -263,7 +263,7 @@ secretProvider:
 
 postgresql:
   commonLabels:
-    hpe-ezua/app: "langflow-ide"
+    hpe-ezua/app: '{{ .Release.Name }}'
     hpe-ezua/type: vendor-service
   enabled: true
   fullnameOverride: "langflow-ide-postgresql-service"

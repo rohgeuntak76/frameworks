@@ -4,7 +4,7 @@ kind: Pod
 metadata:
   name: "{{ include "gitea.fullname" . }}-test-connection"
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
 {{ include "gitea.labels" . | nindent 4 }}
   annotations:

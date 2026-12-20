@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: {{ include "nemo-core.controller-servicename" . }}
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     app.kubernetes.io/component: nemo-core-controller
     {{- include "nemo-core.labels" . | nindent 4 }}
@@ -27,7 +27,7 @@ spec:
         checksum/configmap: {{ include (print $.Template.BasePath "/platform-configmap.yaml") . | sha256sum }}
       {{- end }}
       labels:
-        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         app.kubernetes.io/component: nemo-core-controller
         {{- include "nemo-core.labels" . | nindent 8 }}

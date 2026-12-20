@@ -14,7 +14,7 @@ metadata:
   name: {{ template "vault.fullname" . }}
   namespace: {{ include "vault.namespace" . }}
   labels:
-    hpe-ezua/app: "vault"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     helm.sh/chart: {{ include "vault.chart" . }}
     app.kubernetes.io/name: {{ include "vault.name" . }}

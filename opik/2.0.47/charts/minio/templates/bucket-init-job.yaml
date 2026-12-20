@@ -5,7 +5,7 @@ metadata:
   name: {{ include "minio.fullname" . }}-post-job
   namespace: {{ .Release.Namespace }}
   labels:
-    hpe-ezua/app: "opik"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "minio.labels" . | nindent 4 }}
   {{- $annotations := merge (include "minio.annotations" . | fromYaml) .Values.bucketInitJob.annotations }}
@@ -22,7 +22,7 @@ spec:
   template:
     metadata:
       labels:
-        hpe-ezua/app: "opik"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         {{- include "minio.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: bucket-init

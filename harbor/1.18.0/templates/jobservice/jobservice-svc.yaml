@@ -4,7 +4,7 @@ metadata:
   name: "{{ template "harbor.jobservice" . }}"
   namespace: {{ .Release.Namespace | quote }}
   labels:
-    hpe-ezua/app: "harbor"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
 {{ include "harbor.labels" . | indent 4 }}
 spec:

@@ -4,7 +4,7 @@ kind: Pod
 metadata:
   name: "{{ include "litellm.fullname" . }}-test-servicemonitor"
   labels:
-    hpe-ezua/app: "litellm-helm"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "litellm.labels" . | nindent 4 }}
   annotations:

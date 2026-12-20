@@ -429,7 +429,7 @@ langfuse:
 # PostgreSQL Configuration
 postgresql:
   commonLabels:
-    hpe-ezua/app: "langfuse"
+    hpe-ezua/app: '{{ .Release.Name }}'
     hpe-ezua/type: vendor-service
   # -- Enable PostgreSQL deployment (via Bitnami Helm Chart). If you want to use an external Postgres server (or a managed one), set this to false
   deploy: true
@@ -511,7 +511,7 @@ postgresql:
 # Key-Value Store / Redis Configuration
 redis:
   commonLabels:
-    hpe-ezua/app: "langfuse"
+    hpe-ezua/app: '{{ .Release.Name }}'
     hpe-ezua/type: vendor-service
   # -- Enable valkey deployment (via Bitnami Helm Chart). If you want to use a Redis or Valkey server already deployed, set to false.
   deploy: true
@@ -569,7 +569,7 @@ redis:
 # ClickHouse Configuration
 clickhouse:
   commonLabels:
-    hpe-ezua/app: "langfuse"
+    hpe-ezua/app: '{{ .Release.Name }}'
     hpe-ezua/type: vendor-service
   # -- Enable ClickHouse deployment (via Bitnami Helm Chart). If you want to use an external Clickhouse server (or a managed one), set this to false
   deploy: true
@@ -590,7 +590,7 @@ clickhouse:
 
   zookeeper:
     commonLabels:
-      hpe-ezua/app: "langfuse"
+      hpe-ezua/app: '{{ .Release.Name }}'
       hpe-ezua/type: vendor-service
     image:
       # -- Overwrite default repository of helm chart to point to non-paid bitnami images.
@@ -637,7 +637,7 @@ clickhouse:
 # S3/MinIO Configuration
 s3:
   commonLabels:
-    hpe-ezua/app: "langfuse"
+    hpe-ezua/app: '{{ .Release.Name }}'
     hpe-ezua/type: vendor-service
   # -- Enable MinIO deployment (via Bitnami Helm Chart). If you want to use a custom BlobStorage, e.g. S3, set to false.
   deploy: true

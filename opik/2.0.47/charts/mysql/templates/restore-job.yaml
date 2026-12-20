@@ -5,7 +5,7 @@ metadata:
   name: {{ include "mysql.fullname" . }}-restore
   namespace: {{ .Release.Namespace }}
   labels:
-    hpe-ezua/app: "opik"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "mysql.labels" . | nindent 4 }}
     app.kubernetes.io/component: restore
@@ -15,7 +15,7 @@ spec:
   template:
     metadata:
       labels:
-        hpe-ezua/app: "opik"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         {{- include "mysql.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: restore

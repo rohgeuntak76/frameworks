@@ -4,7 +4,7 @@ metadata:
   name: {{ include "langfuse.fullname" . }}-web
   namespace: {{ $.Release.Namespace }}
   labels:
-    hpe-ezua/app: "langfuse"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "langfuse.labels" . | nindent 4 }}
     app.kubernetes.io/component: web
@@ -36,7 +36,7 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
-        hpe-ezua/app: "langfuse"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         {{- include "langfuse.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: web

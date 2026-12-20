@@ -19,21 +19,6 @@ ezua:
     istioGateway: "istio-system/ezaf-gateway"
 
 ollama:
-  service:
-    labels:
-      hpe-ezua/app: "open-webui-postgres"
-      hpe-ezua/type: vendor-service
-  tests:
-    labels:
-      hpe-ezua/app: "open-webui-postgres"
-      hpe-ezua/type: vendor-service
-  podLabels:
-    hpe-ezua/app: "open-webui-postgres"
-    hpe-ezua/type: vendor-service
-  deployment:
-    labels:
-      hpe-ezua/app: "open-webui-postgres"
-      hpe-ezua/type: vendor-service
   # -- Automatically install Ollama Helm chart from https://otwld.github.io/ollama-helm/. Use [Helm Values](https://github.com/otwld/ollama-helm/#helm-values) to configure
   # @section -- External Tools configuration
   enabled: false
@@ -65,16 +50,6 @@ ollamaUrls: []
 ollamaUrlsFromExtraEnv: false
 
 pipelines:
-  service:
-    labels:
-      hpe-ezua/app: "open-webui-postgres"
-      hpe-ezua/type: vendor-service
-  podLabels:
-    hpe-ezua/app: "open-webui-postgres"
-    hpe-ezua/type: vendor-service
-  extraLabels:
-    hpe-ezua/app: "open-webui-postgres"
-    hpe-ezua/type: vendor-service
   # -- Automatically install Pipelines chart to extend Open WebUI functionality using Pipelines: https://github.com/open-webui/pipelines
   # @section -- External Tools configuration
   enabled: true

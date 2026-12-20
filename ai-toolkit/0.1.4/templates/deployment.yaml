@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: {{ include "ai-toolkit.fullname" . }}
   labels:
-    hpe-ezua/app: "ai-toolkit"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "ai-toolkit.labels" . | nindent 4 }}
 spec:
@@ -21,7 +21,7 @@ spec:
       {{- end }}
       labels:
         {{- include "ai-toolkit.labels" . | nindent 8 }}
-        hpe-ezua/app: {{ .Chart.Name }}
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/component: {{ .Chart.Name }}
         hpe-ezua/type: vendor-service
         {{- with .Values.podLabels }}

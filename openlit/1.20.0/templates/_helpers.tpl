@@ -34,6 +34,7 @@ Create chart name and version as used by the chart label.
 Common labels
 */}}
 {{- define "openlit.labels" -}}
+hpe-ezua/app: {{ .Release.Name | quote }}
 helm.sh/chart: {{ include "openlit.chart" . }}
 {{ include "openlit.selectorLabels" . }}
 {{- if .Chart.AppVersion }}

@@ -4,7 +4,7 @@ kind: Job
 metadata:
   name: "prepull-postgres-image"
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "nemo-platform.labels" . | nindent 4 }}
   annotations:
@@ -19,7 +19,7 @@ spec:
   template:
     metadata:
       labels:
-        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
     spec:
       restartPolicy: {{ .Values.core.databaseMigrations.restartPolicy }}

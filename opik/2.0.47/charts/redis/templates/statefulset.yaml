@@ -5,7 +5,7 @@ metadata:
   name: {{ include "redis.fullname" . }}
   namespace: {{ include "cloudpirates.namespace" . }}
   labels:
-    hpe-ezua/app: "opik"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "redis.labels" . | nindent 4 }}
   {{- if (include "redis.annotations" .) }}
@@ -22,7 +22,7 @@ spec:
   template:
     metadata:
       labels:
-        hpe-ezua/app: "opik"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         {{- include "redis.selectorLabels" . | nindent 8 }}
         {{- with .Values.podLabels }}

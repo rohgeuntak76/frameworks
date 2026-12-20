@@ -4,7 +4,7 @@ kind: Service
 metadata:
   name: {{ .Values.service.name | default (include "nim-llm.fullname" .) }}
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "nim-llm.labels" . | nindent 4 }}
     {{- if .Values.service.labels }}
@@ -39,7 +39,7 @@ kind: Service
 metadata:
   name: {{ .Values.service.name | default (include "nim-llm.fullname" .) }}-sts
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "nim-llm.labels" . | nindent 4 }}
     {{- if .Values.service.labels }}

@@ -10,5 +10,5 @@ ezua:
     providerName: "oauth2-proxy"
 headlamp:
   podLabels:
-    hpe-ezua/app: "headlamp"
+    hpe-ezua/app: '{{ .Release.Name }}'
     hpe-ezua/type: vendor-service

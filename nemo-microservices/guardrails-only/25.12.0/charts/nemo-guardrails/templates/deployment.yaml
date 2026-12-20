@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: {{ include "helm.fullname" . }}
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "helm.labels" . | nindent 4 }}
 spec:
@@ -20,7 +20,7 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
-        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         {{- include "helm.labels" . | nindent 8 }}
         {{- with .Values.podLabels }}

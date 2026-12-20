@@ -6,7 +6,7 @@ kind: Deployment
 metadata:
   name: {{ include "opik.name" $ }}-{{ $key | lower }}
   labels:
-    hpe-ezua/app: "opik"
+    hpe-ezua/app: {{ $.Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "opik.labels" $  | nindent 4 }}
     component: {{ include "opik.name" $ }}-{{ $key | lower }}
@@ -31,7 +31,7 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
-        hpe-ezua/app: "opik"
+        hpe-ezua/app: {{ $.Release.Name | quote }}
         hpe-ezua/type: vendor-service
         {{- include "opik.labels" $  | nindent 8 }}
         component: {{ include "opik.name" $ }}-{{ $key | lower }}

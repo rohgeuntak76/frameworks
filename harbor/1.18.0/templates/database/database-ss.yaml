@@ -6,7 +6,7 @@ metadata:
   name: "{{ template "harbor.database" . }}"
   namespace: {{ .Release.Namespace | quote }}
   labels:
-    hpe-ezua/app: "harbor"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
 {{ include "harbor.labels" . | indent 4 }}
     component: database
@@ -21,7 +21,7 @@ spec:
   template:
     metadata:
       labels:
-        hpe-ezua/app: "harbor"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
 {{ include "harbor.labels" . | indent 8 }}
         component: database

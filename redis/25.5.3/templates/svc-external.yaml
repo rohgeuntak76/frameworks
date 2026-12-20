@@ -19,7 +19,7 @@ metadata:
   name: {{ template "common.names.fullname" $ }}-{{ $i }}-svc
   namespace: {{ include "common.names.namespace" $ | quote }}
   labels:
-    hpe-ezua/app: "redis"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "common.labels.standard" ( dict "customLabels" $root.Values.commonLabels "context" $ ) | nindent 4 }}
     pod: {{ $targetPod }}

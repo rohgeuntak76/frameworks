@@ -4,7 +4,7 @@ metadata:
   name: {{ include "flowise.fullname" . }}
   namespace: {{ include "common.names.namespace" . | quote }}
   labels:
-    hpe-ezua/app: "flowise"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "flowise.labels" . | nindent 4 }}
     {{- if .Values.commonLabels }}

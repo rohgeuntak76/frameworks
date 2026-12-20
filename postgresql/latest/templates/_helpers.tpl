@@ -487,5 +487,5 @@ Create labels to include on chart all PostgreSQL resources
 {{- define "postgresql.labels" -}}
 {{ include "base.labels" . }}
 {{ include "postgresql.selectorLabels" . }}
-hpe-ezua/app: {{ .Chart.Name }}
+hpe-ezua/app: {{ .Release.Name | quote }}
 {{- end }}

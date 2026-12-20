@@ -11,18 +11,14 @@ ezua:
 phoenix:
   postgresql:
     podLabels:
-      hpe-ezua/app: "arize-phoenix"
       hpe-ezua/type: vendor-service
     customLabels:
-      hpe-ezua/app: "arize-phoenix"
       hpe-ezua/type: vendor-service
     service:
       labels:
-        hpe-ezua/app: "arize-phoenix"
         hpe-ezua/type: vendor-service
   service:
     labels:
-      hpe-ezua/app: "arize-phoenix"
       hpe-ezua/type: vendor-service
     type: "ClusterIP"
   auth:

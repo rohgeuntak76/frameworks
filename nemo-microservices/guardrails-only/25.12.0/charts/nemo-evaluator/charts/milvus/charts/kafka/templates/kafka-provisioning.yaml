@@ -6,7 +6,7 @@ metadata:
   name: {{ printf "%s-provisioning" (include "common.names.fullname" .) }}
   namespace: {{ .Release.Namespace | quote }}
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "common.labels.standard" . | nindent 4 }}
     app.kubernetes.io/component: kafka-provisioning
@@ -23,7 +23,7 @@ spec:
   template:
     metadata:
       labels:
-        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         {{- include "common.labels.standard" . | nindent 8 }}
         app.kubernetes.io/component: kafka-provisioning

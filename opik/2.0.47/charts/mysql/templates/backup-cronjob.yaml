@@ -6,7 +6,7 @@ metadata:
   name: {{ include "mysql.fullname" . }}-backup
   namespace: {{ .Release.Namespace }}
   labels:
-    hpe-ezua/app: "opik"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "mysql.labels" . | nindent 4 }}
     app.kubernetes.io/component: backup
@@ -22,7 +22,7 @@ spec:
       template:
         metadata:
           labels:
-            hpe-ezua/app: "opik"
+            hpe-ezua/app: {{ .Release.Name | quote }}
             hpe-ezua/type: vendor-service
             {{- include "mysql.selectorLabels" . | nindent 12 }}
             app.kubernetes.io/component: backup

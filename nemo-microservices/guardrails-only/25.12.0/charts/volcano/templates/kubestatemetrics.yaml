@@ -138,7 +138,7 @@ metadata:
   name: kube-state-metrics
   namespace: {{ .Release.Namespace }}
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     k8s-app: kube-state-metrics
 spec:
@@ -155,7 +155,7 @@ spec:
   template:
     metadata:
       labels:
-        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         k8s-app: kube-state-metrics
     spec:
@@ -183,7 +183,7 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     app.kubernetes.io/name: kube-state-metrics
   name: kube-state-metrics

@@ -5,7 +5,7 @@ metadata:
   name: {{ include "redis.fullname" . }}-metrics
   namespace: {{ include "cloudpirates.namespace" . }}
   labels:
-    hpe-ezua/app: "opik"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "redis.labels" . | nindent 4 }}
     app.kubernetes.io/component: metrics

@@ -4,7 +4,7 @@ kind: Service
 metadata:
   name: {{ template "minio.fullname" . }}-console
   labels:
-    hpe-ezua/app: "minio"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     app: {{ template "minio.name" . }}
     chart: {{ template "minio.chart" . }}

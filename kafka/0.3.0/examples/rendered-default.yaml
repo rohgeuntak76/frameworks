@@ -98,7 +98,7 @@ spec:
         app.kubernetes.io/name: kafka
         app.kubernetes.io/instance: plant-kafka
         app.kubernetes.io/component: ui
-        hpe-ezua/app: "kafka"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: "vendor-service"
     spec:
       containers:

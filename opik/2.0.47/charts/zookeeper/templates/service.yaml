@@ -4,7 +4,7 @@ metadata:
   name: {{ include "zookeeper.fullname" . }}
   namespace: {{ .Release.Namespace }}
   labels:
-    hpe-ezua/app: "opik"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "zookeeper.labels" . | nindent 4 }}
   {{- $annotations := merge .Values.service.annotations .Values.commonAnnotations }}
@@ -32,7 +32,7 @@ metadata:
   name: {{ include "zookeeper.fullname" . }}-headless
   namespace: {{ .Release.Namespace }}
   labels:
-    hpe-ezua/app: "opik"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "zookeeper.labels" . | nindent 4 }}
 spec:

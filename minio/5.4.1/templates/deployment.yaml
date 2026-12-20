@@ -6,7 +6,7 @@ kind: Deployment
 metadata:
   name: {{ template "minio.fullname" . }}
   labels:
-    hpe-ezua/app: "minio"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     app: {{ template "minio.name" . }}
     chart: {{ template "minio.chart" . }}
@@ -35,7 +35,7 @@ spec:
     metadata:
       name: {{ template "minio.fullname" . }}
       labels:
-        hpe-ezua/app: "minio"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         app: {{ template "minio.name" . }}
         release: {{ .Release.Name }}

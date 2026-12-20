@@ -96,7 +96,7 @@ metadata:
   name: {{ .Release.Name }}-controllers
   namespace: {{ .Release.Namespace }}
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     app: volcano-controller
     {{- if .Values.custom.controller_labels }}
@@ -110,7 +110,7 @@ spec:
   template:
     metadata:
       labels:
-        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/app: {{ .Release.Name | quote }}
         hpe-ezua/type: vendor-service
         app: volcano-controller
         {{- if .Values.custom.controller_podLabels }}

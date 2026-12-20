@@ -40,7 +40,7 @@ Here are some references to follow:
 
 ## Native PCAI workload labels
 
-The migrated chart sources set `hpe-ezua/app` and `hpe-ezua/type` on workload pod templates. Certificate policies remain in charts that use them.
+The migrated chart sources set `hpe-ezua/app` to the Helm release name and `hpe-ezua/type` to `vendor-service` on workload pod templates. Use distinct release names for separate framework instances, including across namespaces if their app labels must be unique. Some charts still use fixed resource names. Use separate namespaces or supported naming overrides when those names collide. Certificate policies remain in charts that use them.
 
 Use the bundled dependencies in the migrated Phoenix, Headlamp, OpenLIT, Open WebUI 15.2.0, and Langfuse 2.2.4 charts. Some of those dependencies carry local label changes that an upstream dependency refresh would replace.
 

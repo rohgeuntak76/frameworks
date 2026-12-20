@@ -4,7 +4,7 @@ kind: Service
 metadata:
   name: {{ include "nemo-common.servicename" . }}-ssh
   labels:
-    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/app: {{ .Release.Name | quote }}
     hpe-ezua/type: vendor-service
     {{- include "gitea.labels" . | nindent 4 }}
     {{- if .Values.service.ssh.labels }}

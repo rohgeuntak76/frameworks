@@ -214,7 +214,7 @@ db:
 #  otherwise)
 postgresql:
   commonLabels:
-    hpe-ezua/app: "litellm-helm"
+    hpe-ezua/app: '{{ .Release.Name }}'
     hpe-ezua/type: vendor-service
   architecture: standalone
   auth:
@@ -237,7 +237,7 @@ postgresql:
 # with cache: true to use existing redis instance
 redis:
   commonLabels:
-    hpe-ezua/app: "litellm-helm"
+    hpe-ezua/app: '{{ .Release.Name }}'
     hpe-ezua/type: vendor-service
   enabled: false
   architecture: standalone
