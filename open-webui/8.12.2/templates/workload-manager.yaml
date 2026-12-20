@@ -8,6 +8,8 @@ metadata:
   name: {{ include "open-webui.name" . }}
   namespace: {{ include "open-webui.namespace" . }}
   labels:
+    hpe-ezua/app: "open-webui"
+    hpe-ezua/type: vendor-service
     {{- include "open-webui.labels" . | nindent 4 }}
     {{- include "open-webui.extraLabels" . | nindent 4 }}
   {{- with .Values.annotations }}
@@ -37,6 +39,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "open-webui"
+        hpe-ezua/type: vendor-service
         {{- include "open-webui.labels" . | nindent 8 }}
         {{- with .Values.podLabels }}
         {{- toYaml . | nindent 8 }}

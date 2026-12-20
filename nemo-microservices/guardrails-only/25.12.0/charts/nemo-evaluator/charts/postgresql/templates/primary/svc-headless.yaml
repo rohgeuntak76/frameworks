@@ -8,7 +8,10 @@ kind: Service
 metadata:
   name: {{ include "postgresql.v1.primary.svc.headless" . }}
   namespace: {{ .Release.Namespace | quote }}
-  labels: {{- include "common.labels.standard" ( dict "customLabels" .Values.commonLabels "context" $ ) | nindent 4 }}
+  labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
+    {{- include "common.labels.standard" ( dict "customLabels" .Values.commonLabels "context" $ ) | nindent 4 }}
     app.kubernetes.io/component: primary
   annotations:
     {{- if or .Values.primary.service.headless.annotations .Values.commonAnnotations }}

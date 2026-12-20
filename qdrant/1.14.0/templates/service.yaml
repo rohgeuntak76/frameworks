@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: {{ include "qdrant.fullname" . }}
   labels:
+    hpe-ezua/app: "qdrant"
+    hpe-ezua/type: vendor-service
     {{- include "qdrant.labels" . | nindent 4 }}
 {{- with .Values.service.additionalLabels }}
 {{- toYaml . | nindent 4 }}

@@ -8,6 +8,8 @@ metadata:
     {{- toYaml .Values.deployment.annotations | nindent 4 }}
     {{- end }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     {{- include "gitea.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
@@ -38,6 +40,8 @@ spec:
         {{- toYaml . | nindent 8 }}
         {{- end }}
       labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
         {{- include "gitea.labels" . | nindent 8 }}
         {{- if .Values.deployment.labels }}
         {{- toYaml .Values.deployment.labels | nindent 8 }}

@@ -4,6 +4,8 @@ metadata:
   name: {{ include "minio.fullname" . }}
   namespace: {{ .Release.Namespace }}
   labels:
+    hpe-ezua/app: "opik"
+    hpe-ezua/type: vendor-service
     {{- include "minio.labels" . | nindent 4 }}
   {{- $annotations := merge .Values.service.annotations .Values.commonAnnotations }}
   {{- with $annotations }}

@@ -4,6 +4,8 @@ metadata:
   name: {{ include "kite.fullname" . }}
   namespace: {{ .Release.Namespace }}
   labels:
+    hpe-ezua/app: "kite"
+    hpe-ezua/type: vendor-service
     {{- include "kite.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.service.type }}

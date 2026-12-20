@@ -9,7 +9,10 @@ metadata:
   name: {{ include "postgresql-ha.postgresql" . }}
   namespace: {{ include "common.names.namespace" . | quote }}
   {{- $labels := include "common.tplvalues.merge" ( dict "values" ( list .Values.postgresql.labels .Values.commonLabels ) "context" . ) }}
-  labels: {{- include "common.labels.standard" ( dict "customLabels" $labels "context" $ ) | nindent 4 }}
+  labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
+    {{- include "common.labels.standard" ( dict "customLabels" $labels "context" $ ) | nindent 4 }}
     app.kubernetes.io/component: postgresql
     role: data
   {{- if .Values.commonAnnotations }}
@@ -27,7 +30,10 @@ spec:
       role: data
   template:
     metadata:
-      labels: {{- include "common.labels.standard" ( dict "customLabels" $podLabels "context" $ ) | nindent 8 }}
+      labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
+        {{- include "common.labels.standard" ( dict "customLabels" $podLabels "context" $ ) | nindent 8 }}
         app.kubernetes.io/component: postgresql
         role: data
       {{- if or .Values.postgresql.podAnnotations (and .Values.metrics.enabled .Values.metrics.annotations) }}

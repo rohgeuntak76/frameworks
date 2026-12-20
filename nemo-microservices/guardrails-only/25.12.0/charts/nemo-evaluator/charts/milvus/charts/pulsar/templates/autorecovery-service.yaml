@@ -24,6 +24,8 @@ metadata:
   name: "{{ template "pulsar.fullname" . }}-{{ .Values.autorecovery.component }}"
   namespace: {{ template "pulsar.namespace" . }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     {{- include "pulsar.standardLabels" . | nindent 4 }}
     component: {{ .Values.autorecovery.component }}
 spec:

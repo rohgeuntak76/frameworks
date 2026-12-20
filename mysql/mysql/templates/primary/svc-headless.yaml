@@ -8,7 +8,10 @@ kind: Service
 metadata:
   name: {{ printf "%s-headless" (include "mysql.primary.fullname" .) | trunc 63 | trimSuffix "-" }}
   namespace: {{ include "common.names.namespace" . | quote }}
-  labels: {{- include "common.labels.standard" ( dict "customLabels" .Values.commonLabels "context" $ ) | nindent 4 }}
+  labels:
+    hpe-ezua/app: "mysql"
+    hpe-ezua/type: vendor-service
+    {{- include "common.labels.standard" ( dict "customLabels" .Values.commonLabels "context" $ ) | nindent 4 }}
     app.kubernetes.io/part-of: mysql
     app.kubernetes.io/component: primary
   {{- if or .Values.primary.service.headless.annotations .Values.commonAnnotations }}

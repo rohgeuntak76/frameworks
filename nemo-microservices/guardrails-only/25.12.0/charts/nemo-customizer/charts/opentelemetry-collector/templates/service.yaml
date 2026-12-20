@@ -5,6 +5,8 @@ metadata:
   name: {{ include "opentelemetry-collector.fullname" . }}
   namespace: {{ template "opentelemetry-collector.namespace" . }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     {{- include "opentelemetry-collector.labels" . | nindent 4 }}
     {{- include "opentelemetry-collector.component" . | nindent 4 }}
   {{- if .Values.service.annotations }}

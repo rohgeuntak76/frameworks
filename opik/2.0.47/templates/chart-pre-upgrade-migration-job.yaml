@@ -69,6 +69,8 @@ metadata:
   name: {{ include "opik.fullname" . }}-chart-migration
   namespace: {{ .Release.Namespace }}
   labels:
+    hpe-ezua/app: "opik"
+    hpe-ezua/type: vendor-service
     {{- include "opik.labels" $  | nindent 4 }}
     component: {{ include "opik.name" $ }}-chart-migration
     {{- with $.Values.commonLabels }}
@@ -89,6 +91,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "opik"
+        hpe-ezua/type: vendor-service
         app: pre-upgrade-cleanup
     spec:
       restartPolicy: Never

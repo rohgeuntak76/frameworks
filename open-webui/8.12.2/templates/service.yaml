@@ -4,6 +4,8 @@ metadata:
   name: {{ include "open-webui.name" . }}
   namespace: {{ include "open-webui.namespace" . }}
   labels:
+    hpe-ezua/app: "open-webui"
+    hpe-ezua/type: vendor-service
     {{- include "open-webui.labels" . | nindent 4 }}
     {{- with .Values.service.labels }}
     {{- toYaml . | nindent 4 }}

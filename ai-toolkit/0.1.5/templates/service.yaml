@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: {{ include "ai-toolkit.fullname" . }}
   labels:
+    hpe-ezua/app: "ai-toolkit"
+    hpe-ezua/type: vendor-service
     {{- include "ai-toolkit.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.service.type }}

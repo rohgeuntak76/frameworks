@@ -4,6 +4,8 @@ kind: Job
 metadata:
   name: "{{ include "nemo-core.database-migrations-servicename" . }}"
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     app.kubernetes.io/component: {{ include "nemo-core.database-migrations-servicename" . }}
     {{- include "nemo-core.labels" . | nindent 4 }}
   annotations:
@@ -22,6 +24,8 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
         app.kubernetes.io/component: {{ include "nemo-core.database-migrations-servicename" . }}
         {{- include "nemo-core.labels" . | nindent 8 }}
         {{- with .Values.databaseMigrations.podLabels }}

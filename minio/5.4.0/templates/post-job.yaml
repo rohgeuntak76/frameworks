@@ -4,6 +4,8 @@ kind: Job
 metadata:
   name: {{ template "minio.fullname" . }}-post-job
   labels:
+    hpe-ezua/app: "minio"
+    hpe-ezua/type: vendor-service
     app: {{ template "minio.name" . }}-post-job
     chart: {{ template "minio.chart" . }}
     release: {{ .Release.Name }}
@@ -18,6 +20,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "minio"
+        hpe-ezua/type: vendor-service
         app: {{ template "minio.name" . }}-job
         release: {{ .Release.Name }}
         {{- if .Values.podLabels }}

@@ -9,7 +9,10 @@ kind: StatefulSet
 metadata:
   name: {{ include "common.names.fullname" . }}
   namespace: {{ .Release.Namespace | quote }}
-  labels: {{- include "common.labels.standard" ( dict "customLabels" .Values.commonLabels "context" $ ) | nindent 4 }}
+  labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
+    {{- include "common.labels.standard" ( dict "customLabels" .Values.commonLabels "context" $ ) | nindent 4 }}
   {{- if .Values.commonAnnotations }}
   annotations: {{- include "common.tplvalues.render" ( dict "value" .Values.commonAnnotations "context" $ ) | nindent 4 }}
   {{- end }}
@@ -25,7 +28,10 @@ spec:
   podManagementPolicy: {{ .Values.redis.podManagementPolicy }}
   template:
     metadata:
-      labels: {{- include "common.labels.standard" ( dict "customLabels" $podLabels "context" $ ) | nindent 8 }}
+      labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
+        {{- include "common.labels.standard" ( dict "customLabels" $podLabels "context" $ ) | nindent 8 }}
         {{- if and .Values.metrics.enabled .Values.metrics.podLabels }}
         {{- toYaml .Values.metrics.podLabels | nindent 8 }}
         {{- end }}

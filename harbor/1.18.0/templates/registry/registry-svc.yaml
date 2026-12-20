@@ -4,6 +4,8 @@ metadata:
   name: "{{ template "harbor.registry" . }}"
   namespace: {{ .Release.Namespace | quote }}
   labels:
+    hpe-ezua/app: "harbor"
+    hpe-ezua/type: vendor-service
 {{ include "harbor.labels" . | indent 4 }}
 spec:
 {{- if .Values.ipFamily.policy }}

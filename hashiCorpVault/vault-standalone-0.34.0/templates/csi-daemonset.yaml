@@ -11,6 +11,8 @@ metadata:
   name: {{ template "vault.fullname" . }}-csi-provider
   namespace: {{ include "vault.namespace" . }}
   labels:
+    hpe-ezua/app: "vault"
+    hpe-ezua/type: vendor-service
     app.kubernetes.io/name: {{ include "vault.name" . }}-csi-provider
     app.kubernetes.io/instance: {{ .Release.Name }}
     app.kubernetes.io/managed-by: {{ .Release.Service }}
@@ -32,6 +34,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "vault"
+        hpe-ezua/type: vendor-service
         app.kubernetes.io/name: {{ template "vault.name" . }}-csi-provider
         app.kubernetes.io/instance: {{ .Release.Name }}
         {{- if  .Values.csi.pod.extraLabels -}}

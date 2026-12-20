@@ -25,10 +25,16 @@ metadata:
   name: "{{ template "pulsar.fullname" . }}-{{ .Values.pulsar_metadata.component }}"
   namespace: {{ template "pulsar.namespace" . }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     {{- include "pulsar.standardLabels" . | nindent 4 }}
     component: {{ .Values.pulsar_metadata.component }}
 spec:
   template:
+    metadata:
+      labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
     spec:
       initContainers:
       {{- if .Values.pulsar_metadata.configurationStore }}

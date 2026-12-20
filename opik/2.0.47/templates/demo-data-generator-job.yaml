@@ -4,6 +4,8 @@ kind: Job
 metadata:
   name: {{ include "opik.name" $ }}-demo-data-generator
   labels:
+    hpe-ezua/app: "opik"
+    hpe-ezua/type: vendor-service
     {{- include "opik.labels" $  | nindent 4 }}
     component: {{ include "opik.name" $ }}-demo-data-generator
     {{- with .Values.commonLabels }}
@@ -23,6 +25,9 @@ metadata:
 spec:
   template:
     metadata:
+      labels:
+        hpe-ezua/app: "opik"
+        hpe-ezua/type: vendor-service
       name:  {{ include "opik.name" $ }}-demo-data-generator
     spec:
       restartPolicy: Never

@@ -9,7 +9,10 @@ kind: Service
 metadata:
   name: {{ include "postgresql.v1.readReplica.svc.headless" . }}
   namespace: {{ include "common.names.namespace" . | quote }}
-  labels: {{- include "common.labels.standard" ( dict "customLabels" .Values.commonLabels "context" $ ) | nindent 4 }}
+  labels:
+    hpe-ezua/app: "postgresql"
+    hpe-ezua/type: vendor-service
+    {{- include "common.labels.standard" ( dict "customLabels" .Values.commonLabels "context" $ ) | nindent 4 }}
     app.kubernetes.io/component: read
   annotations:
     {{- if or .Values.readReplicas.service.headless.annotations .Values.commonAnnotations }}

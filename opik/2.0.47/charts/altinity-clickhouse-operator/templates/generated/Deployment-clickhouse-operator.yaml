@@ -14,7 +14,10 @@ apiVersion: apps/v1
 metadata:
   name: {{ include "altinity-clickhouse-operator.fullname" . }}
   namespace: {{ include "altinity-clickhouse-operator.namespace" . }}
-  labels: {{ include "altinity-clickhouse-operator.labels" . | nindent 4 }}
+  labels:
+    hpe-ezua/app: "opik"
+    hpe-ezua/type: vendor-service
+    {{ include "altinity-clickhouse-operator.labels" . | nindent 4 }}
   annotations: {{ include "altinity-clickhouse-operator.annotations" . | nindent 4 }}
 spec:
   replicas: 1
@@ -22,7 +25,10 @@ spec:
     matchLabels: {{ include "altinity-clickhouse-operator.selectorLabels" . | nindent 6 }}
   template:
     metadata:
-      labels: {{ include "altinity-clickhouse-operator.labels" . | nindent 8 }}{{ if .Values.podLabels }}{{ toYaml .Values.podLabels | nindent 8 }}{{ end }}
+      labels:
+        hpe-ezua/app: "opik"
+        hpe-ezua/type: vendor-service
+        {{ include "altinity-clickhouse-operator.labels" . | nindent 8 }}{{ if .Values.podLabels }}{{ toYaml .Values.podLabels | nindent 8 }}{{ end }}
       annotations:
         {{ if .Values.podAnnotations }}{{ toYaml .Values.podAnnotations | nindent 8 }}{{ end }}
         checksum/files: {{ include (print $.Template.BasePath "/generated/ConfigMap-etc-clickhouse-operator-files.yaml") . | sha256sum }}

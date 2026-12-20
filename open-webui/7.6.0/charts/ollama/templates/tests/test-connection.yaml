@@ -6,6 +6,8 @@ metadata:
   name: "{{ include "ollama.fullname" . }}-test-connection"
   namespace: {{ include "ollama.namespace" . }}
   labels:
+    hpe-ezua/app: "open-webui"
+    hpe-ezua/type: vendor-service
     {{- include "ollama.labels" . | nindent 4 }}
     {{- with .Values.tests.labels }}
     {{- toYaml . | nindent 4 }}

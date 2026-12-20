@@ -5,6 +5,8 @@ kind: Deployment
 metadata:
   name: {{ include "mcp-inspector.fullname" . }}
   labels:
+    hpe-ezua/app: "mcp-inspector"
+    hpe-ezua/type: vendor-service
     {{- include "mcp-inspector.labels" . | nindent 4 }}
 spec:
   {{- if not .Values.autoscaling.enabled }}
@@ -21,6 +23,8 @@ spec:
         {{- toYaml . | nindent 8 }}
         {{- end }}
       labels:
+        hpe-ezua/app: "mcp-inspector"
+        hpe-ezua/type: vendor-service
         {{- include "mcp-inspector.selectorLabels" . | nindent 8 }}
     spec:
       {{- with .Values.imagePullSecrets }}

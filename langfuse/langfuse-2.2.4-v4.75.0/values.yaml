@@ -773,6 +773,12 @@ langfuse:
 # Deploys a single-instance PostgreSQL via the groundhog2k/postgres sub-chart (image `docker.io/postgres`).
 # For HA / managed Postgres, set `postgresql.deploy: false` and configure `host` + auth fields below.
 postgresql:
+  podLabels:
+    hpe-ezua/app: "langfuse"
+    hpe-ezua/type: vendor-service
+  customLabels:
+    hpe-ezua/app: "langfuse"
+    hpe-ezua/type: vendor-service
   # -- Deploy PostgreSQL via the bundled groundhog2k/postgres sub-chart. Disable to use an external or managed Postgres.
   deploy: true
 
@@ -824,6 +830,9 @@ postgresql:
   replicaCount: 1
 
   service:
+    labels:
+      hpe-ezua/app: "langfuse"
+      hpe-ezua/type: vendor-service
     type: ClusterIP
     # -- Port the Postgres Service exposes. Must match `postgresql.port` (or the langfuse default 5432).
     port: 5432
@@ -906,6 +915,9 @@ postgresql:
 # Deploys Valkey via the official valkey-io/valkey sub-chart (image `docker.io/valkey/valkey`).
 # For HA, point Langfuse at an external Redis/Valkey cluster (operator or managed service).
 redis:
+  commonLabels:
+    hpe-ezua/app: "langfuse"
+    hpe-ezua/type: vendor-service
   # -- Deploy Valkey via the bundled valkey-io/valkey sub-chart. Disable to use an external Redis or Valkey.
   deploy: true
 
@@ -1182,6 +1194,9 @@ clickhouse:
 # Deploys SeaweedFS in allInOne mode via the seaweedfs/seaweedfs sub-chart (image `chrislusf/seaweedfs`).
 # For production, set `s3.deploy: false` and point Langfuse at S3 / Azure Blob / GCS.
 s3:
+  podLabels:
+    hpe-ezua/app: "langfuse"
+    hpe-ezua/type: vendor-service
   # -- Deploy SeaweedFS via the bundled seaweedfs sub-chart. Disable to use external S3-compatible storage.
   deploy: true
 

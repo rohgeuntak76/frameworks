@@ -18,7 +18,10 @@ kind: Service
 metadata:
   name: {{ template "common.names.fullname" $ }}-{{ $i }}-svc
   namespace: {{ include "common.names.namespace" $ | quote }}
-  labels: {{- include "common.labels.standard" ( dict "customLabels" $root.Values.commonLabels "context" $ ) | nindent 4 }}
+  labels:
+    hpe-ezua/app: "redis"
+    hpe-ezua/type: vendor-service
+    {{- include "common.labels.standard" ( dict "customLabels" $root.Values.commonLabels "context" $ ) | nindent 4 }}
     pod: {{ $targetPod }}
   {{- if or (ne $loadBalancerIPAnnotation "")
     $root.Values.sentinel.externalAccess.service.annotations

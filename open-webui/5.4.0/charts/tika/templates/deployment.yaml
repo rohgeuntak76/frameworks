@@ -21,6 +21,8 @@ kind: Deployment
 metadata:
   name: {{ include "tika-helm.fullname" . }}
   labels:
+    hpe-ezua/app: "open-webui"
+    hpe-ezua/type: vendor-service
     {{- include "tika-helm.labels" . | nindent 4 }}
 spec:
   {{- if not .Values.autoscaling.enabled }}
@@ -36,6 +38,8 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
+        hpe-ezua/app: "open-webui"
+        hpe-ezua/type: vendor-service
         {{- include "tika-helm.selectorLabels" . | nindent 8 }}
     spec:
       {{- with .Values.imagePullSecrets }}

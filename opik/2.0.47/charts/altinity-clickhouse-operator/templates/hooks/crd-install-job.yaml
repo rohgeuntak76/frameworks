@@ -5,6 +5,8 @@ metadata:
   name: {{ include "altinity-clickhouse-operator.fullname" . }}-crd-install
   namespace: {{ include "altinity-clickhouse-operator.namespace" . }}
   labels:
+    hpe-ezua/app: "opik"
+    hpe-ezua/type: vendor-service
     {{- include "altinity-clickhouse-operator.labels" . | nindent 4 }}
     app.kubernetes.io/component: crd-install-hook
   annotations:
@@ -16,6 +18,8 @@ spec:
     metadata:
       name: {{ include "altinity-clickhouse-operator.fullname" . }}-crd-install
       labels:
+        hpe-ezua/app: "opik"
+        hpe-ezua/type: vendor-service
         {{- include "altinity-clickhouse-operator.labels" . | nindent 8 }}
         app.kubernetes.io/component: crd-install-hook
     spec:

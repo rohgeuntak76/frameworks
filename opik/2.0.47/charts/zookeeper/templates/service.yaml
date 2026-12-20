@@ -4,6 +4,8 @@ metadata:
   name: {{ include "zookeeper.fullname" . }}
   namespace: {{ .Release.Namespace }}
   labels:
+    hpe-ezua/app: "opik"
+    hpe-ezua/type: vendor-service
     {{- include "zookeeper.labels" . | nindent 4 }}
   {{- $annotations := merge .Values.service.annotations .Values.commonAnnotations }}
   {{- with $annotations }}
@@ -30,6 +32,8 @@ metadata:
   name: {{ include "zookeeper.fullname" . }}-headless
   namespace: {{ .Release.Namespace }}
   labels:
+    hpe-ezua/app: "opik"
+    hpe-ezua/type: vendor-service
     {{- include "zookeeper.labels" . | nindent 4 }}
 spec:
   type: ClusterIP

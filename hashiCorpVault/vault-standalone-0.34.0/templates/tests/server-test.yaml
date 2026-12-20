@@ -13,8 +13,10 @@ metadata:
   namespace: {{ include "vault.namespace" . }}
   annotations:
     "helm.sh/hook": test
-  {{- with .Values.server.extraLabels }}
   labels:
+    hpe-ezua/app: "vault"
+    hpe-ezua/type: vendor-service
+    {{- with .Values.server.extraLabels }}
     {{- toYaml . | nindent 4 }}
   {{- end }}
 spec:

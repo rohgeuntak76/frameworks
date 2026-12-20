@@ -5,6 +5,8 @@ metadata:
   name: {{ $fullName }}
   namespace: {{ include "pgadmin.namespaceName" . }}
   labels:
+    hpe-ezua/app: "pgadmin4"
+    hpe-ezua/type: vendor-service
     {{- include "pgadmin.labels" . | nindent 4 }}
 {{- with .Values.annotations }}
   annotations: {{- include "pgadmin.tplToMap" (dict "toMap" . "context" $) | nindent 4 }}
@@ -22,6 +24,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "pgadmin4"
+        hpe-ezua/type: vendor-service
         app.kubernetes.io/name: {{ include "pgadmin.name" . }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         {{- with .Values.podLabels }}

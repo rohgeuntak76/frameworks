@@ -6,6 +6,8 @@ metadata:
   name: {{ include "ollama.fullname" . }}
   namespace: {{ include "ollama.namespace" . }}
   labels:
+    hpe-ezua/app: "open-webui-postgres"
+    hpe-ezua/type: vendor-service
     {{- include "ollama.labels" . | nindent 4 }}
     {{- with .Values.service.labels }}
     {{- toYaml . | nindent 4 }}

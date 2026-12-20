@@ -3,6 +3,8 @@ kind: StatefulSet
 metadata:
   name: {{ include "langflow.fullname" . }}
   labels:
+    hpe-ezua/app: "langflow-ide"
+    hpe-ezua/type: vendor-service
     app: {{ template "langflow.name" . }}
     chart: {{ template "langflow.chart" . }}
     release: {{ .Release.Name }}
@@ -23,6 +25,8 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
+        hpe-ezua/app: "langflow-ide"
+        hpe-ezua/type: vendor-service
         app: {{ template "langflow.name" . }}
         chart: {{ template "langflow.chart" . }}
         release: {{ .Release.Name }}

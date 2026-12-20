@@ -55,6 +55,9 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
   name: grafana
   namespace: {{ .Release.Namespace }}
 spec:
@@ -66,6 +69,8 @@ spec:
     metadata:
       name: grafana
       labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
         app: grafana
     spec:
       containers:
@@ -122,6 +127,9 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
   name: grafana
   namespace: {{ .Release.Namespace }}
   annotations:

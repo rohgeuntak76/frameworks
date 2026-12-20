@@ -4,6 +4,8 @@ metadata:
   name: {{ include "langfuse.fullname" . }}-worker
   namespace: {{ $.Release.Namespace }}
   labels:
+    hpe-ezua/app: "langfuse"
+    hpe-ezua/type: vendor-service
     {{- include "langfuse.labels" . | nindent 4 }}
     app.kubernetes.io/component: worker
     {{- with .Values.langfuse.worker.deployment.additionalLabels }}
@@ -34,6 +36,8 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
+        hpe-ezua/app: "langfuse"
+        hpe-ezua/type: vendor-service
         {{- include "langfuse.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: worker
         app: worker

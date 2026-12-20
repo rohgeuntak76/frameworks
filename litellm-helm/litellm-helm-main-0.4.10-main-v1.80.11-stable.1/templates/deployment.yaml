@@ -5,6 +5,8 @@ metadata:
   {{- toYaml .Values.deploymentAnnotations | nindent 4 }}
   name: {{ include "litellm.fullname" . }}
   labels:
+    hpe-ezua/app: "litellm-helm"
+    hpe-ezua/type: vendor-service
     {{- include "litellm.labels" . | nindent 4 }}
     {{- if .Values.deploymentLabels }}
     {{- toYaml .Values.deploymentLabels | nindent 4 }}
@@ -26,6 +28,8 @@ spec:
         {{- toYaml . | nindent 8 }}
         {{- end }}
       labels:
+        hpe-ezua/app: "litellm-helm"
+        hpe-ezua/type: vendor-service
         {{- include "litellm.labels" . | nindent 8 }}
         {{- with .Values.podLabels }}
         {{- toYaml . | nindent 8 }}

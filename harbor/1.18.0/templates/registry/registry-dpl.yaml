@@ -6,6 +6,8 @@ metadata:
   name: "{{ template "harbor.registry" . }}"
   namespace: {{ .Release.Namespace | quote }}
   labels:
+    hpe-ezua/app: "harbor"
+    hpe-ezua/type: vendor-service
 {{ include "harbor.labels" . | indent 4 }}
     component: registry
     app.kubernetes.io/component: registry
@@ -24,6 +26,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "harbor"
+        hpe-ezua/type: vendor-service
 {{ include "harbor.labels" . | indent 8 }}
         component: registry
         app.kubernetes.io/component: registry

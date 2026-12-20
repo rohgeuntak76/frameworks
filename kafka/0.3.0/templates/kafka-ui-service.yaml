@@ -4,6 +4,8 @@ kind: Service
 metadata:
   name: {{ include "kafka.fullname" . }}-ui
   labels:
+    hpe-ezua/app: {{ .Release.Name | quote }}
+    hpe-ezua/type: vendor-service
     {{- include "kafka.labels" . | nindent 4 }}
 spec:
   selector:

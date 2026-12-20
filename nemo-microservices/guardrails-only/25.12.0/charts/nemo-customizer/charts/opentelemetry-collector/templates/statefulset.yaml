@@ -5,6 +5,8 @@ metadata:
   name: {{ include "opentelemetry-collector.fullname" . }}
   namespace: {{ template "opentelemetry-collector.namespace" . }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     {{- include "opentelemetry-collector.labels" . | nindent 4 }}
   {{- if .Values.annotations }}
   annotations:
@@ -35,6 +37,8 @@ spec:
         checksum/config: {{ include (print $.Template.BasePath "/configmap-statefulset.yaml") . | sha256sum }}
         {{- include "opentelemetry-collector.podAnnotations" . | nindent 8 }}
       labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
         {{- include "opentelemetry-collector.selectorLabels" . | nindent 8 }}
         {{- include "opentelemetry-collector.component" . | nindent 8 }}
         {{- include "opentelemetry-collector.podLabels" . | nindent 8 }}

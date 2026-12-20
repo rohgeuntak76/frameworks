@@ -4,6 +4,8 @@ metadata:
   name: "{{ template "harbor.jobservice" . }}"
   namespace: {{ .Release.Namespace | quote }}
   labels:
+    hpe-ezua/app: "harbor"
+    hpe-ezua/type: vendor-service
 {{ include "harbor.labels" . | indent 4 }}
     component: jobservice
     app.kubernetes.io/component: jobservice
@@ -22,6 +24,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "harbor"
+        hpe-ezua/type: vendor-service
 {{ include "harbor.labels" . | indent 8 }}
         component: jobservice
         app.kubernetes.io/component: jobservice

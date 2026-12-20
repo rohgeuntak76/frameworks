@@ -6,6 +6,8 @@ metadata:
   name: {{ include "langfuse.fullname" . }}-gateway
   namespace: {{ $.Release.Namespace }}
   labels:
+    hpe-ezua/app: "langfuse"
+    hpe-ezua/type: vendor-service
     {{- include "langfuse.labels" . | nindent 4 }}
     app.kubernetes.io/component: gateway
     {{- with $gw.deployment.additionalLabels }}
@@ -36,6 +38,8 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
+        hpe-ezua/app: "langfuse"
+        hpe-ezua/type: vendor-service
         {{- include "langfuse.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: gateway
         app: gateway

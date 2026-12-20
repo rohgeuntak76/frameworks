@@ -4,6 +4,8 @@ kind: Pod
 metadata:
   name: "{{ include "nim-llm.fullname" . }}-test-streaming-chat"
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     {{- include "nim-llm.labels" . | nindent 4 }}
     sidecar.istio.io/inject: "false"
   annotations:

@@ -57,6 +57,8 @@ metadata:
     "helm.sh/hook-weight": "1"
     "helm.sh/hook-delete-policy": hook-succeeded,before-hook-creation
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     {{- include "k8s-nim-operator.labels" . | nindent 4 }}
     app.kubernetes.io/component: "nim-operator"
 spec:
@@ -64,6 +66,8 @@ spec:
     metadata:
       name: nim-operator-upgrade-crd
       labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
         {{- include "k8s-nim-operator.labels" . | nindent 8 }}
         app.kubernetes.io/component: "nim-operator"
     spec:

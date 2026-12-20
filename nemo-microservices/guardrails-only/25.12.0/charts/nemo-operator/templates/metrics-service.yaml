@@ -8,6 +8,8 @@ metadata:
   namespace: {{ .Release.Namespace }}
   {{- end }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     app.kubernetes.io/component: kube-rbac-proxy
     app.kubernetes.io/created-by: nemo-kubernetes-operator
     app.kubernetes.io/part-of: nemo-kubernetes-operator

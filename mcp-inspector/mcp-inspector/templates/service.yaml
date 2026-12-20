@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: {{ include "mcp-inspector.fullname" . }}-client
   labels:
+    hpe-ezua/app: "mcp-inspector"
+    hpe-ezua/type: vendor-service
     {{- include "mcp-inspector.labels" . | nindent 4 }}
     app.kubernetes.io/component: client
   {{- with .Values.service.client.annotations }}
@@ -25,6 +27,8 @@ kind: Service
 metadata:
   name: {{ include "mcp-inspector.fullname" . }}-proxy
   labels:
+    hpe-ezua/app: "mcp-inspector"
+    hpe-ezua/type: vendor-service
     {{- include "mcp-inspector.labels" . | nindent 4 }}
     app.kubernetes.io/component: proxy
   {{- with .Values.service.proxy.annotations }}

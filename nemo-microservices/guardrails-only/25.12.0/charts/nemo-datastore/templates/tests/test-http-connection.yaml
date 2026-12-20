@@ -4,6 +4,8 @@ kind: Pod
 metadata:
   name: "{{ include "gitea.fullname" . }}-test-connection"
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
 {{ include "gitea.labels" . | nindent 4 }}
   annotations:
     "helm.sh/hook": test-success

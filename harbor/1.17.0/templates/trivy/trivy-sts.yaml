@@ -6,6 +6,8 @@ metadata:
   name: {{ template "harbor.trivy" . }}
   namespace: {{ .Release.Namespace | quote }}
   labels:
+    hpe-ezua/app: "harbor"
+    hpe-ezua/type: vendor-service
 {{ include "harbor.labels" . | indent 4 }}
     component: trivy
     app.kubernetes.io/component: trivy
@@ -19,6 +21,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "harbor"
+        hpe-ezua/type: vendor-service
 {{ include "harbor.labels" . | indent 8 }}
         component: trivy
         app.kubernetes.io/component: trivy

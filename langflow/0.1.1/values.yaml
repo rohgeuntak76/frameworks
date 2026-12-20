@@ -262,6 +262,9 @@ secretProvider:
   enabled: false
 
 postgresql:
+  commonLabels:
+    hpe-ezua/app: "langflow-ide"
+    hpe-ezua/type: vendor-service
   enabled: true
   fullnameOverride: "langflow-ide-postgresql-service"
   auth:

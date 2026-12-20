@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: {{ include "nemo-core.logcollector-servicename" . }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     app.kubernetes.io/component: nemo-jobs-logcollector
     {{- include "nemo-core.labels" . | nindent 4 }}
 spec:

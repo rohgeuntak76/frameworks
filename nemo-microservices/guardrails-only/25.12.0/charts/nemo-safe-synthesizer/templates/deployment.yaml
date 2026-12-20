@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: {{ include "nemo-safe-synthesizer.fullname" . }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     {{- include "nemo-safe-synthesizer.labels" . | nindent 4 }}
 spec:
   {{- if not .Values.autoscaling.enabled }}
@@ -19,6 +21,8 @@ spec:
       {{- end }}
         checksum/secret: {{ toYaml .Values.classify | sha256sum | quote }}
       labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
         {{- include "nemo-safe-synthesizer.labels" . | nindent 8 }}
         {{- with .Values.podLabels }}
         {{- toYaml . | nindent 8 }}

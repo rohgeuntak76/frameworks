@@ -4,6 +4,8 @@ metadata:
   name: {{ include "minio.fullname" . }}
   namespace: {{ .Release.Namespace }}
   labels:
+    hpe-ezua/app: "opik"
+    hpe-ezua/type: vendor-service
     {{- include "minio.labels" . | nindent 4 }}
   {{- if .Values.commonAnnotations }}
   annotations:
@@ -24,6 +26,8 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
+        hpe-ezua/app: "opik"
+        hpe-ezua/type: vendor-service
         {{- include "minio.labels" . | nindent 8 }}
         {{- with .Values.podLabels }}
         {{- toYaml . | nindent 8 }}

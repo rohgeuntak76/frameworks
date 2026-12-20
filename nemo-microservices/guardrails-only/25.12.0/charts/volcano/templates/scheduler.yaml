@@ -106,6 +106,8 @@ metadata:
   name: {{ .Release.Name }}-scheduler
   namespace: {{ .Release.Namespace }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     app: volcano-scheduler
     {{- if .Values.custom.scheduler_labels }}
     {{- toYaml .Values.custom.scheduler_labels | nindent 4 }}
@@ -118,6 +120,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
         app: volcano-scheduler
         {{- if .Values.custom.scheduler_podLabels }}
         {{- toYaml .Values.custom.scheduler_podLabels | nindent 8 }}
@@ -188,6 +192,8 @@ metadata:
   name: {{ .Release.Name }}-scheduler-service
   namespace: {{ .Release.Namespace }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     app: volcano-scheduler
 spec:
   ports:

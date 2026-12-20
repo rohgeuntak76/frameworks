@@ -16,6 +16,8 @@ kind: Service
 metadata:
   name: {{ template "minio.fullname" . }}-svc
   labels:
+    hpe-ezua/app: "minio"
+    hpe-ezua/type: vendor-service
     app: {{ template "minio.name" . }}
     chart: {{ template "minio.chart" . }}
     release: {{ .Release.Name }}
@@ -37,6 +39,8 @@ kind: StatefulSet
 metadata:
   name: {{ template "minio.fullname" . }}
   labels:
+    hpe-ezua/app: "minio"
+    hpe-ezua/type: vendor-service
     app: {{ template "minio.name" . }}
     chart: {{ template "minio.chart" . }}
     release: {{ .Release.Name }}
@@ -61,6 +65,8 @@ spec:
     metadata:
       name: {{ template "minio.fullname" . }}
       labels:
+        hpe-ezua/app: "minio"
+        hpe-ezua/type: vendor-service
         app: {{ template "minio.name" . }}
         release: {{ .Release.Name }}
         {{- if .Values.podLabels }}

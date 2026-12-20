@@ -10,9 +10,15 @@ ezua:
     namespace: "istio-system"
     providerName: "oauth2-proxy"
 openlit:
+  additionalLabels:
+    hpe-ezua/app: "openlit"
+    hpe-ezua/type: vendor-service
   service:
     type: ClusterIP
   config:
     usageMetrics: false
   openlit-controller:
+    additionalLabels:
+      hpe-ezua/app: "openlit"
+      hpe-ezua/type: vendor-service
     enabled: true

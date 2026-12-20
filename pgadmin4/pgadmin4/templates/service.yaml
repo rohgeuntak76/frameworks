@@ -4,6 +4,8 @@ metadata:
   name: {{ include "pgadmin.fullname" . }}
   namespace: {{ include "pgadmin.namespaceName" . }}
   labels:
+    hpe-ezua/app: "pgadmin4"
+    hpe-ezua/type: vendor-service
     {{- include "pgadmin.labels" . | nindent 4 }}
   {{- with .Values.service.annotations }}
   annotations: {{- include "pgadmin.tplToMap" (dict "toMap" . "context" $) | nindent 4 }}

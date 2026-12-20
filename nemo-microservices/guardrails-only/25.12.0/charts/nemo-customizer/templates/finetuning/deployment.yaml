@@ -1,6 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
   name: {{ include "ft.fullname" . }}
 spec:
   replicas: {{ .Values.replicaCount }}
@@ -10,6 +13,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
         {{- include "ft.labels" . | nindent 8 }}
     spec:
       serviceAccountName: {{ include "ft.serviceAccountName" . }}

@@ -9,6 +9,8 @@ kind: Job
 metadata:
   name: {{ $fullName }}-update-prometheus-secret
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     app: {{ template "minio.name" . }}-update-prometheus-secret
     chart: {{ template "minio.chart" . }}
     release: {{ .Release.Name }}
@@ -22,6 +24,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
         app: {{ template "minio.name" . }}-update-prometheus-secret
         release: {{ .Release.Name }}
 {{- if .Values.podLabels }}

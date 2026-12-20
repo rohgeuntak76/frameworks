@@ -4,6 +4,8 @@ metadata:
   name: {{ include "langfuse.fullname" . }}-worker
   namespace: {{ $.Release.Namespace }}
   labels:
+    hpe-ezua/app: "langfuse"
+    hpe-ezua/type: vendor-service
     {{- include "langfuse.labels" . | nindent 4 }}
     {{- with .Values.langfuse.worker.deployment.additionalLabels }}
     {{- toYaml . | nindent 4 }}
@@ -33,6 +35,8 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
+        hpe-ezua/app: "langfuse"
+        hpe-ezua/type: vendor-service
         {{- include "langfuse.selectorLabels" . | nindent 8 }}
         app: worker
         {{- $podLabels := merge (.Values.langfuse.worker.pod.labels | default dict) (.Values.langfuse.pod.labels | default dict) }}

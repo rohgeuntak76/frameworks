@@ -193,6 +193,8 @@ metadata:
   name: prometheus-deployment
   namespace: {{ .Release.Namespace }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     app: prometheus-server
 spec:
   replicas: 1
@@ -202,6 +204,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
         app: prometheus-server
     spec:
       containers:
@@ -229,6 +233,9 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
   name: prometheus-service
   namespace: {{ .Release.Namespace }}
   annotations:

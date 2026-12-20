@@ -5,6 +5,8 @@ metadata:
   name: "{{ include "pgadmin.fullname" . }}-test-connection"
   namespace: {{ include "pgadmin.namespaceName" . }}
   labels:
+    hpe-ezua/app: "pgadmin4"
+    hpe-ezua/type: vendor-service
 {{ include "pgadmin.labels" . | indent 4 }}
   annotations:
     "helm.sh/hook": test

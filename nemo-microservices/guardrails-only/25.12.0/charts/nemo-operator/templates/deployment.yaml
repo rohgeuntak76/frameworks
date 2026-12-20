@@ -5,6 +5,8 @@ kind: Deployment
 metadata:
   name: {{ include "nemo-kubernetes-operator.fullname" . }}-controller-manager
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     app.kubernetes.io/component: manager
     app.kubernetes.io/created-by: nemo-kubernetes-operator
     app.kubernetes.io/part-of: nemo-kubernetes-operator
@@ -19,6 +21,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "nemo-microservices"
+        hpe-ezua/type: vendor-service
         control-plane: controller-manager
       {{- include "nemo-kubernetes-operator.selectorLabels" . | nindent 8 }}
       annotations:

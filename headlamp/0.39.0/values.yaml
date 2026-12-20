@@ -8,3 +8,7 @@ ezua:
   authorizationPolicy:
     namespace: "istio-system"
     providerName: "oauth2-proxy"
+headlamp:
+  podLabels:
+    hpe-ezua/app: "headlamp"
+    hpe-ezua/type: vendor-service

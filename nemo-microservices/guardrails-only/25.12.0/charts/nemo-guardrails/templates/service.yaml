@@ -4,6 +4,8 @@ kind: Service
 metadata:
   name: {{ include "nemo-common.servicename" . }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
     {{- include "helm.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.service.type }}

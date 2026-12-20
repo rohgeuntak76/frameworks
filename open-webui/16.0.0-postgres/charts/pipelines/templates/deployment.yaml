@@ -4,6 +4,8 @@ metadata:
   name: {{ include "pipelines.fullname" . }}
   namespace: {{ include "pipelines.namespace" . }}
   labels:
+    hpe-ezua/app: "open-webui-postgres"
+    hpe-ezua/type: vendor-service
     {{- include "pipelines.labels" . | nindent 4 }}
     {{- include "pipelines.extraLabels" . | nindent 4 }}
   {{- with .Values.annotations }}
@@ -22,6 +24,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "open-webui-postgres"
+        hpe-ezua/type: vendor-service
         {{- include "pipelines.labels" . | nindent 8 }}
         {{- with .Values.podLabels }}
         {{- toYaml . | nindent 8 }}

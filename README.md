@@ -38,6 +38,14 @@ Here are some references to follow:
 - https://github.com/HPEEzmeral/byoa-tutorials/blob/main/tutorial/README.md (this is older but still relevant)
 
 
+## Native PCAI workload labels
+
+The migrated chart sources set `hpe-ezua/app` and `hpe-ezua/type` on workload pod templates. Certificate policies remain in charts that use them.
+
+Use the bundled dependencies in the migrated Phoenix, Headlamp, OpenLIT, Open WebUI 15.2.0, and Langfuse 2.2.4 charts. Some of those dependencies carry local label changes that an upstream dependency refresh would replace.
+
+Build a new framework archive from the migrated chart when preparing an import. Older framework archives can still contain the labeling policy. For an existing installation, check for the old vendor-label ClusterPolicy before upgrading. Helm hook resources can persist after their templates are removed. Have the cluster operator confirm ownership and retire the obsolete labeling policy separately from any certificate policies.
+
 ## Finding custom tools and applications
 
 This repository contains helm charts of **existing open source tools and applications adapted to be deployed on HPE Private Cloud AI**.

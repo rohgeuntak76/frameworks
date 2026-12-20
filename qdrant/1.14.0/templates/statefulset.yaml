@@ -3,6 +3,8 @@ kind: StatefulSet
 metadata:
   name: {{ include "qdrant.fullname" . }}
   labels:
+    hpe-ezua/app: "qdrant"
+    hpe-ezua/type: vendor-service
     {{- include "qdrant.labels" . | nindent 4 }}
 {{- with .Values.additionalLabels }}
 {{- toYaml . | nindent 4 }}
@@ -25,6 +27,8 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
+        hpe-ezua/app: "qdrant"
+        hpe-ezua/type: vendor-service
         {{- include "qdrant.selectorLabels" . | nindent 8 }}
         {{- with .Values.podLabels }}
           {{- toYaml . | nindent 8 }}

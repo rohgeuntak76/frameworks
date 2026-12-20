@@ -5,6 +5,8 @@ metadata:
   name: {{ template "harbor.exporter" . }}
   namespace: {{ .Release.Namespace | quote }}
   labels:
+    hpe-ezua/app: "harbor"
+    hpe-ezua/type: vendor-service
 {{ include "harbor.labels" . | indent 4 }}
     component: exporter
     app.kubernetes.io/component: exporter
@@ -18,6 +20,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "harbor"
+        hpe-ezua/type: vendor-service
 {{ include "harbor.labels" . | indent 8 }}
         component: exporter
         app.kubernetes.io/component: exporter

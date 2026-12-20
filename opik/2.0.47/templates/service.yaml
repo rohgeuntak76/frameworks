@@ -6,6 +6,8 @@ kind: Service
 metadata:
   name: {{ include "opik.name" $ }}-{{ $key | lower }}
   labels:
+    hpe-ezua/app: "opik"
+    hpe-ezua/type: vendor-service
     {{- include "opik.labels" $  | nindent 4 }}
     {{- with $value.service.labels | default "" }}
     {{- toYaml . | nindent 4 }}

@@ -6,6 +6,8 @@ metadata:
   name: {{ include "redis.fullname" . }}-master-discovery
   namespace: {{ include "cloudpirates.namespace" . }}
   labels:
+    hpe-ezua/app: "opik"
+    hpe-ezua/type: vendor-service
     {{- include "redis.labels" . | nindent 4 }}
     app.kubernetes.io/component: master-discovery
 spec:
@@ -17,6 +19,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "opik"
+        hpe-ezua/type: vendor-service
         {{- include "redis.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: master-discovery
       {{- with .Values.podAnnotations }}

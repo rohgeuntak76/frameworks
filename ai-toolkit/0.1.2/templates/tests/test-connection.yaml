@@ -3,6 +3,8 @@ kind: Pod
 metadata:
   name: "{{ include "ai-toolkit.fullname" . }}-test-connection"
   labels:
+    hpe-ezua/app: "ai-toolkit"
+    hpe-ezua/type: vendor-service
     {{- include "ai-toolkit.labels" . | nindent 4 }}
   annotations:
     "helm.sh/hook": test

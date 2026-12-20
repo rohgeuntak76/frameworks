@@ -6,6 +6,8 @@ metadata:
   name: {{ include "ollama.fullname" . }}
   namespace: {{ include "ollama.namespace" . }}
   labels:
+    hpe-ezua/app: "open-webui"
+    hpe-ezua/type: vendor-service
     {{- include "ollama.labels" . | nindent 4 }}
 spec:
   {{- if not .Values.autoscaling.enabled }}
@@ -24,6 +26,8 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
+        hpe-ezua/app: "open-webui"
+        hpe-ezua/type: vendor-service
         {{- include "ollama.labels" . | nindent 8 }}
         {{- with .Values.podLabels }}
         {{- toYaml . | nindent 8 }}

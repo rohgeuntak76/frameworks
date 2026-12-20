@@ -5,6 +5,8 @@ metadata:
   name: {{ include "open-webui.fullname" . }}-redis
   namespace: {{ include "open-webui.namespace" . }}
   labels:
+    hpe-ezua/app: "open-webui"
+    hpe-ezua/type: vendor-service
     {{- include "websocket.redis.labels" . | nindent 4 }}
     {{- with .Values.websocket.redis.labels }}
     {{- toYaml . | nindent 4 }}
@@ -20,6 +22,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "open-webui"
+        hpe-ezua/type: vendor-service
         {{- include "websocket.redis.labels" . | nindent 8 }}
         {{- with .Values.websocket.redis.pods.labels }}
         {{- toYaml . | nindent 8 }}
@@ -89,6 +93,8 @@ metadata:
   name: {{ include "open-webui.fullname" . }}-redis
   namespace: {{ include "open-webui.namespace" . }}
   labels:
+    hpe-ezua/app: "open-webui"
+    hpe-ezua/type: vendor-service
     {{- include "websocket.redis.labels" . | nindent 4 }}
     {{- with .Values.websocket.redis.labels }}
     {{- toYaml . | nindent 4 }}

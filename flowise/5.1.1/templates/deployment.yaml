@@ -4,6 +4,8 @@ metadata:
   name: {{ include "flowise.fullname" . }}
   namespace: {{ include "common.names.namespace" . | quote }}
   labels:
+    hpe-ezua/app: "flowise"
+    hpe-ezua/type: vendor-service
     {{- include "flowise.labels" . | nindent 4 }}
     {{- if .Values.commonLabels }}
     {{- include "common.tplvalues.render" ( dict "value" .Values.commonLabels "context" $ ) | nindent 4 }}
@@ -24,6 +26,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "flowise"
+        hpe-ezua/type: vendor-service
         {{- include "flowise.selectorLabels" . | nindent 8 }}
         {{- if .Values.podLabels }}
         {{- include "common.tplvalues.render" ( dict "value" .Values.podLabels "context" $ ) | nindent 8 }}

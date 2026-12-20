@@ -5,6 +5,8 @@ kind: Job
 metadata:
   name: {{ include "litellm.fullname" . }}-migrations
   labels:
+    hpe-ezua/app: "litellm-helm"
+    hpe-ezua/type: vendor-service
     {{- include "litellm.labels" . | nindent 4 }}
   annotations:
     {{- if .Values.migrationJob.hooks.argocd.enabled }}
@@ -21,6 +23,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "litellm-helm"
+        hpe-ezua/type: vendor-service
         {{- include "litellm.labels" . | nindent 8 }}
         {{- with .Values.podLabels }}
         {{- toYaml . | nindent 8 }}

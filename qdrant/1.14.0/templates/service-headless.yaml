@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: {{ include "qdrant.fullname" . }}-headless
   labels:
+    hpe-ezua/app: "qdrant"
+    hpe-ezua/type: vendor-service
     {{- include "qdrant.labels" . | nindent 4 }}
     app.kubernetes.io/component: cluster-discovery
 {{- with .Values.service.additionalLabels }}

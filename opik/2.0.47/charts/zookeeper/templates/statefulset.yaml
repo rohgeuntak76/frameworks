@@ -4,6 +4,8 @@ metadata:
   name: {{ include "zookeeper.fullname" . }}
   namespace: {{ .Release.Namespace }}
   labels:
+    hpe-ezua/app: "opik"
+    hpe-ezua/type: vendor-service
     {{- include "zookeeper.labels" . | nindent 4 }}
   {{- with (include "zookeeper.annotations" .) }}
   annotations:
@@ -22,6 +24,8 @@ spec:
   template:
     metadata:
       labels:
+        hpe-ezua/app: "opik"
+        hpe-ezua/type: vendor-service
         {{- include "zookeeper.selectorLabels" . | nindent 8 }}
       annotations:
         {{- with (include "zookeeper.annotations" .) }}

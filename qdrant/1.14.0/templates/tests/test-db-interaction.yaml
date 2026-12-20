@@ -5,6 +5,8 @@ kind: Pod
 metadata:
   name: "{{ include "qdrant.fullname" . }}-test-db-interaction"
   labels:
+    hpe-ezua/app: "qdrant"
+    hpe-ezua/type: vendor-service
     {{- include "qdrant.labels" . | nindent 4 }}
   annotations:
     "helm.sh/hook": test

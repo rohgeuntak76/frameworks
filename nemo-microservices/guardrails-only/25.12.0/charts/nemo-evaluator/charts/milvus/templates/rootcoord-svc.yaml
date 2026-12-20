@@ -4,6 +4,8 @@ kind: Service
 metadata:
   name: {{ template "milvus.rootcoord.fullname" . }}
   labels:
+    hpe-ezua/app: "nemo-microservices"
+    hpe-ezua/type: vendor-service
 {{ include "milvus.labels" . | indent 4 }}
 {{- if .Values.rootCoordinator.service.labels }}
 {{ toYaml .Values.rootCoordinator.service.labels | indent 4 }}

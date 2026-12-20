@@ -4,6 +4,8 @@ kind: CronJob
 metadata:
   name: {{ include "opik.name" $ }}-clickhouse-backup
   labels:
+    hpe-ezua/app: "opik"
+    hpe-ezua/type: vendor-service
     {{- include "opik.labels" $  | nindent 4 }}
 spec:
   suspend: {{ .Values.clickhouse.backup.suspend | default false }}
@@ -15,6 +17,8 @@ spec:
       template:
         metadata:
           labels:
+            hpe-ezua/app: "opik"
+            hpe-ezua/type: vendor-service
             app: clickhouse-backup
             {{- with .Values.commonLabels }}
             {{- toYaml . | nindent 12 }}
