@@ -5,6 +5,11 @@ ezua:
   virtualService:
     endpoint: "ai-toolkit.${DOMAIN_NAME}"
     istioGateway: "istio-system/ezaf-gateway"
+  authorizationPolicy:
+    namespace: "istio-system"
+    providerName: "oauth2-proxy"
+    matchLabels:
+      istio: "ingressgateway"
 
 clusterDomain: cluster.local
 annotations: {}

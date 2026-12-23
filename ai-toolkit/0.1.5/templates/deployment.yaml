@@ -23,9 +23,7 @@ spec:
       {{- end }}
       labels:
         {{- include "ai-toolkit.labels" . | nindent 8 }}
-        hpe-ezua/app: {{ .Chart.Name }}
-        hpe-ezua/component: {{ .Chart.Name }}
-        hpe-ezua/type: vendor-service
+        {{- include "ai-toolkit.hpe-ezua.labels" . | nindent 8 }}
         {{- with .Values.podLabels }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
