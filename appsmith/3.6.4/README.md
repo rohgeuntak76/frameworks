@@ -2,6 +2,53 @@
 
 8/20/2025: This helm chart has been updated to support PCAI
 
+## PCAI installation and upgrades
+
+This repository's chart enables gateway SSO and disables open Appsmith signup
+by default. When importing, put `ezua.virtualService.endpoint` with the literal
+value `appsmith.${DOMAIN_NAME}` in `EzAppConfig.spec.values` so PCAI substitutes the
+domain. Verify that the gateway workload matches
+`ezua.authorizationPolicy.matchLabels` and has the configured provider.
+Keep the separate Kubernetes Ingress disabled for this setup. Verify the PCAI
+sign-in redirect and test Appsmith administrator provisioning, invited users,
+and any application-side identity provider before exposing the route.
+
+Create these Secrets before installing the chart. Names are configurable through
+`secretName` and the database subcharts' `auth.existingSecret` settings. When
+using a namespace override, create each Secret in the namespace of its consuming
+Pods. The bundled MongoDB follows `global.namespaceOverride`. The bundled Redis
+and PostgreSQL default to the Helm release namespace.
+
+| Secret | Required keys for the default configuration |
+| --- | --- |
+| `appsmith-database-credentials` | `mongodb-root-password`, `mongodb-replica-set-key`, and `redis-password` for the bundled databases |
+| `appsmith-connection-settings` | `APPSMITH_DB_URL`, `APPSMITH_REDIS_URL`, and `APPSMITH_KEYCLOAK_DB_PASSWORD` for the configured external Keycloak PostgreSQL server |
+
+Set `APPSMITH_DB_URL` to the bundled MongoDB replica-set URI or the external
+MongoDB URI, according to your values. For the bundled setup, use the
+`appsmith-mongodb` headless Service and include the database and authentication
+source in the URI. Set `APPSMITH_REDIS_URL` to the Redis URI for the master Service
+with the same password as `redis-password`. URL-encode credentials in both
+connection strings. Set the Keycloak database host and username in
+`applicationConfig` to match your PostgreSQL server. The Appsmith credentials
+Secret can also hold the Appsmith encryption password and salt.
+
+If you opt into bundled PostgreSQL, supply `postgres-password` and `password`
+in its database Secret, and put the database user's password in
+`APPSMITH_KEYCLOAK_DB_PASSWORD` in the Appsmith Secret. Clear
+`applicationConfig.APPSMITH_KEYCLOAK_DB_URL` and
+`applicationConfig.APPSMITH_KEYCLOAK_DB_USERNAME` to let the chart derive both
+from the bundled PostgreSQL settings. Disable the corresponding bundled chart
+when using an external MongoDB or Redis instance.
+
+For an upgrade, populate the Secrets with the credentials and MongoDB
+replica-set key already used by the running databases. Keep Appsmith encryption
+settings stable. Rotate previously shipped database passwords in the databases
+and their corresponding Secrets as a coordinated operation, then restart the
+consumers. Remove the old literal values from your Helm overrides. Enabling
+authentication on an existing bundled Redis requires updating and restarting
+its clients with the authenticated URL.
+
 
 Appsmith is a JS-based internal tool development platform. Internal tools take a lot of time to build even though they involve the same UI components, data integrations, and user access management. Developers love Appsmith because it saves them hundreds of hours.
 

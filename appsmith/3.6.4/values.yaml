@@ -2,7 +2,8 @@
 redis:
   enabled: true
   auth:
-    enabled: false
+    enabled: true
+    existingSecret: appsmith-database-credentials
   master:
     nodeSelector: {}
     disableCommands: []
@@ -24,8 +25,10 @@ mongodb:
   service:
     nameOverride: appsmith-mongodb
   auth:
+    enabled: true
     rootUser: root
-    rootPassword: password
+    existingSecret: appsmith-database-credentials
+    rootPassword: ""
   replicaCount: 2
   architecture: "replicaset"
   replicaSetName: rs0
@@ -50,8 +53,9 @@ postgresql:
   enabled: false
   auth:
     username: root
-    password: password
-    postgresPassword: password
+    existingSecret: appsmith-database-credentials
+    password: ""
+    postgresPassword: ""
     database: keycloak
   image:
     registry: docker.io
@@ -406,7 +410,8 @@ autoupdate:
   ##
   scheduler: "0 * * * *"
 
-secretName: ""
+# Secret containing Appsmith database connection settings. See README.md.
+secretName: appsmith-connection-settings
 
 applicationConfig:
   APPSMITH_OAUTH2_GOOGLE_CLIENT_ID: ""
@@ -414,7 +419,7 @@ applicationConfig:
   APPSMITH_OAUTH2_GITHUB_CLIENT_ID: ""
   APPSMITH_OAUTH2_GITHUB_CLIENT_SECRET: ""
   APPSMITH_FORM_LOGIN_DISABLED: ""
-  APPSMITH_SIGNUP_DISABLED: ""
+  APPSMITH_SIGNUP_DISABLED: "true"
   APPSMITH_CLIENT_LOG_LEVEL: ""
   APPSMITH_MAIL_ENABLED: ""
   APPSMITH_MAIL_HOST: ""
@@ -438,7 +443,7 @@ applicationConfig:
   APPSMITH_LICENSE_KEY: ""
   APPSMITH_KEYCLOAK_DB_DRIVER: "postgresql"
   APPSMITH_KEYCLOAK_DB_USERNAME: "postgres"
-  APPSMITH_KEYCLOAK_DB_PASSWORD: "<CHANGE_ME>"
+  APPSMITH_KEYCLOAK_DB_PASSWORD: ""
   APPSMITH_KEYCLOAK_DB_URL: "postgresql.postgresql.svc.cluster.local"
 
 ezua:
@@ -446,3 +451,8 @@ ezua:
   virtualService:
     endpoint: "appsmith.${DOMAIN_NAME}"
     istioGateway: "istio-system/ezaf-gateway"
+  authorizationPolicy:
+    namespace: istio-system
+    providerName: oauth2-proxy
+    matchLabels:
+      istio: ingressgateway

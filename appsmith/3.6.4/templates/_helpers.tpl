@@ -1,3 +1,20 @@
+{{/* Settings that belong in the Appsmith environment Secret. */}}
+{{- define "appsmith.isSensitiveConfig" -}}
+{{- $key := index . 0 -}}
+{{- $value := index . 1 | toString -}}
+{{- if or (regexMatch "(PASSWORD|SECRET|TOKEN|ENCRYPTION_SALT|LICENSE_KEY)$" $key) (has $key (list "APPSMITH_DB_URL" "APPSMITH_MONGODB_URI" "APPSMITH_REDIS_URL")) (and (eq $key "APPSMITH_KEYCLOAK_DB_URL") (contains "@" $value)) -}}
+true
+{{- end -}}
+{{- end -}}
+
+{{- define "appsmith.sensitiveConfig" -}}
+{{- range $key, $value := .Values.applicationConfig -}}
+{{- if and $value (include "appsmith.isSensitiveConfig" (list $key $value)) }}
+{{ $key }}: {{ $value | quote }}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+
 {{/*
 Expand the name of the chart.
 */}}

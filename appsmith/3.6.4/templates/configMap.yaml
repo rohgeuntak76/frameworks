@@ -1,11 +1,3 @@
-{{- $nameSpace := include "appsmith.namespace" . -}}
-{{- $mongoUser := .Values.mongodb.auth.rootUser -}}
-{{- $mongoPassword := .Values.mongodb.auth.rootPassword -}}
-{{- $mongoServicename := .Values.mongodb.service.nameOverride -}}
-{{- $postgresqlUser := .Values.postgresql.auth.username -}}
-{{- $postgresqlPassword := .Values.postgresql.auth.password -}}
-{{- $postgresqlDatabase := .Values.postgresql.auth.database -}}
-{{- $releaseName := .Release.Name -}}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -14,9 +6,9 @@ metadata:
   labels:
     {{- include "appsmith.labels" . | nindent 4 }}
 data:
-  {{- if and $.Values.mongodb.enabled (not .Values.applicationConfig.APPSMITH_MONGODB_URI) (not .Values.applicationConfig.APPSMITH_DB_URL) }}
+  {{- if and .Values.mongodb.enabled (not .Values.mongodb.auth.enabled) }}
   APPSMITH_DB_URL: |
-    mongodb+srv://{{ $mongoUser }}:{{ $mongoPassword }}@{{ $mongoServicename }}.{{ $nameSpace }}.svc.cluster.local/appsmith?retryWrites=true&authSource=admin&ssl=false
+    mongodb+srv://{{ include "mongodb.service.nameOverride" .Subcharts.mongodb }}.{{ include "mongodb.namespace" .Subcharts.mongodb }}.svc.cluster.local/appsmith?retryWrites=true&ssl=false
   {{- end }}
 
   {{- range $key, $value := .Values.applicationConfig }}
@@ -25,24 +17,24 @@ data:
   {{- end }}
 
   {{- if and (eq "APPSMITH_KEYCLOAK_DB_URL" $key) ( not $value) }}
-  {{ $key }}: {{ $.Values.postgresql.enabled | ternary (printf "%s-postgresql.%s.svc.cluster.local:5432/%s" $releaseName $nameSpace $postgresqlDatabase) "${jboss.server.data.dir}" | quote }}
+  {{- if $.Values.postgresql.enabled }}
+  {{ $key }}: {{ printf "%s.%s.svc.cluster.local:%s/%s" (include "postgresql.primary.fullname" $.Subcharts.postgresql) (include "common.names.namespace" $.Subcharts.postgresql) (include "postgresql.service.port" $.Subcharts.postgresql) $.Values.postgresql.auth.database | quote }}
+  {{- else }}
+  {{ $key }}: "${jboss.server.data.dir}"
+  {{- end }}
   {{- end }}
 
   {{- if and (eq "APPSMITH_KEYCLOAK_DB_USERNAME" $key) ( not $value) }}
-  {{ $key }}: {{ $.Values.postgresql.enabled | ternary $postgresqlUser "sa" | quote }}
-  {{- end }}
-
-  {{- if and (eq "APPSMITH_KEYCLOAK_DB_PASSWORD" $key) ( not $value) }}
-  {{ $key }}: {{ $.Values.postgresql.enabled | ternary $postgresqlPassword "sa" | quote }}
+  {{ $key }}: {{ $.Values.postgresql.enabled | ternary $.Values.postgresql.auth.username "sa" | quote }}
   {{- end }}
 
   {{- if and (eq "APPSMITH_REDIS_URL" $key) ( not $value) }}
-  {{- if $.Values.redis.enabled }}
-  {{ $key }}: redis://{{ $releaseName }}-redis-master.{{ $nameSpace }}.svc.cluster.local:6379
+  {{- if and $.Values.redis.enabled (not $.Values.redis.auth.enabled) }}
+  {{ $key }}: redis://{{ include "common.names.fullname" $.Subcharts.redis }}-master.{{ include "common.names.namespace" $.Subcharts.redis }}.svc.cluster.local:6379
   {{- end }}
   {{- end }}
 
-  {{- if $value }}
+  {{- if and $value (not (include "appsmith.isSensitiveConfig" (list $key $value))) }}
   {{ $key }}: {{ $value | quote }}
   {{- end }}
   {{- end }}

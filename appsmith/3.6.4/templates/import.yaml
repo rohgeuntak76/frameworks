@@ -1,6 +1,6 @@
 {{- /* Fail helm chart if autoscaling is enabled and mongo is disabled */ -}}
 {{- if and ( .Values.autoscaling.enabled ) ( not .Values.mongodb.enabled ) }}
-{{- if and ( not .Values.applicationConfig.APPSMITH_DB_URL ) ( not .Values.applicationConfig.APPSMITH_MONGODB_URI ) }}
+{{- if not (or .Values.applicationConfig.APPSMITH_DB_URL .Values.applicationConfig.APPSMITH_MONGODB_URI .Values.secretName .Values.externalSecrets.enabled (get (.Values.secrets | default dict) "APPSMITH_DB_URL") (get (.Values.secrets | default dict) "APPSMITH_MONGODB_URI")) }}
 {{- fail "To enable autoscaling on Appsmith, MongoDB needs to be enabled or an external MongoDB needs to be configured. Refer: https://docs.appsmith.com/getting-started/setup/installation-guides/kubernetes#install-appsmith" }}
 {{- end }}
 {{- end }}

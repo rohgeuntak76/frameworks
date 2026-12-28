@@ -3,13 +3,14 @@ apiVersion: networking.istio.io/v1alpha3
 kind: VirtualService
 metadata:
   name: {{ include "appsmith.fullname" . }}-vs
+  namespace: {{ include "appsmith.namespace" . }}
   labels:
     {{- include "appsmith.labels" . | nindent 4 }}
 spec:
   gateways:
-    - {{ .Values.ezua.virtualService.istioGateway }}
+    - {{ required "Set ezua.virtualService.istioGateway" .Values.ezua.virtualService.istioGateway | quote }}
   hosts:
-    - {{ .Values.ezua.virtualService.endpoint }}
+    - {{ required "Set ezua.virtualService.endpoint" .Values.ezua.virtualService.endpoint | quote }}
   #The following VirtualService options are specific and depend on the application implementation.
   #This example is a simple application with single service and simple match routes.
   #The URL should point to the corresponding service.
@@ -22,7 +23,7 @@ spec:
         uri: /
       route:
         - destination:
-            host: {{ include "appsmith.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local
+            host: {{ printf "%s.%s.svc.cluster.local" (include "appsmith.fullname" .) (include "appsmith.namespace" .) | quote }}
             port:
               number: {{ .Values.service.port }}
 {{- end }}
