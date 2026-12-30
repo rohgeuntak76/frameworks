@@ -47,7 +47,7 @@ spec:
           {{- end}}
           ports:
             - name: http
-              containerPort: {{ .Values.service.port }}
+              containerPort: {{ .Values.llmProxy.containerPort }}
               protocol: TCP
           livenessProbe:
             {{- toYaml .Values.llmProxy.livenessProbe | nindent 12 }}

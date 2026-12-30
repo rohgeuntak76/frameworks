@@ -7,6 +7,11 @@ ezua:
   virtualService:
     endpoint: "presenton.${DOMAIN_NAME}"
     istioGateway: "istio-system/ezaf-gateway"
+  authorizationPolicy:
+    namespace: istio-system
+    providerName: oauth2-proxy
+    matchLabels:
+      istio: ingressgateway
 
 replicaCount: 1
 
@@ -91,6 +96,8 @@ llmProxy:
   service:
     type: ClusterIP
     port: 80
+  # Port the proxy image listens on, independent of the Service port.
+  containerPort: 80
   livenessProbe:
     httpGet:
       path: /health

@@ -72,6 +72,10 @@ persistence:
   annotations: {}
 ```
 ## llmProxy service
+Use `llmProxy.service.type` and `llmProxy.service.port` for the proxy Service.
+Set `llmProxy.containerPort` to the port the proxy image listens on. The Service
+and health probes use the named `http` container port.
+
 Currently ( Presenton 0.6.0-beta ), Presenton supports OpenAI-compatible API - [link](https://docs.presenton.ai/configurations/using-custom-llm#-example-run-presenton-with-a-custom-llm). **However, successful presentation generation critically depends on the model producing strictly structured output.** If the model’s response does not precisely align with Presenton’s internal schema and logic:
 - Presentation creation may fail, and
 - Troubleshooting and root-cause analysis can be difficult and time‑consuming. 
