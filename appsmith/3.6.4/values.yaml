@@ -1,3 +1,6 @@
+# Generate credentials for bundled MongoDB and Redis using the default Secret name.
+generateBundledDatabaseCredentials: true
+
 ## Redis parameters
 redis:
   enabled: true
@@ -410,7 +413,7 @@ autoupdate:
   ##
   scheduler: "0 * * * *"
 
-# Secret containing Appsmith database connection settings. See README.md.
+# Existing Secret containing external database credentials and other Appsmith settings.
 secretName: appsmith-connection-settings
 
 applicationConfig:

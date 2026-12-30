@@ -1,8 +1,9 @@
 # snapshot tests to capture expected changes to defaults
 
-# exclude dependent charts from the snapshot
+# Exclude dependencies and randomly generated Secrets from the snapshot.
 excludeTemplates:
   - charts/*
+  - templates/bundled-database-secrets.yaml
 tests:
   - name: manifest should match snapshot from default values
     asserts:

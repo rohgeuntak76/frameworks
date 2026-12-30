@@ -69,14 +69,19 @@ spec:
           - name: REDISCLI_AUTH
             valueFrom:
               secretKeyRef:
+                {{- if include "appsmith.bundledRedisCredentials" . }}
+                name: {{ include "appsmith.fullname" . }}-bundled-connections
+                key: REDISCLI_AUTH
+                {{- else }}
                 name: {{ include "redis.secretName" .Subcharts.redis }}
                 key: {{ include "redis.secretPasswordKey" .Subcharts.redis }}
+                {{- end }}
         {{- end }}
         command:
           - sh
           - -c
           - |
-            until [ "$(redis-cli -h {{ include "common.names.fullname" .Subcharts.redis }}-master.{{ include "common.names.namespace" .Subcharts.redis }}.svc.cluster.local ping)" = PONG ]; do
+            until [ "$(redis-cli -h {{ include "appsmith.redis.hostname" . }} -p {{ .Values.redis.master.service.ports.redis }} ping)" = PONG ]; do
               echo waiting for redis
               sleep 2
             done
@@ -88,7 +93,7 @@ spec:
       {{- else }}
         image: {{ include "mongodb.image" .Subcharts.mongodb | quote }}
       {{- end }}
-        command: ['sh', '-c', "until mongosh --host {{ include "mongodb.service.nameOverride" .Subcharts.mongodb }}.{{ include "mongodb.namespace" .Subcharts.mongodb }}.svc.cluster.local --eval 'db.runCommand({ping:1})' ; do echo waiting for mongo; sleep 2; done"]
+        command: ['sh', '-c', "until mongosh --host {{ include "appsmith.mongodb.hostname" . }} --port {{ .Values.mongodb.service.ports.mongodb }} --eval 'db.runCommand({ping:1})' ; do echo waiting for mongo; sleep 2; done"]
       {{- end }}
       {{- if .Values.postgresql.enabled }}
       - name: psql-init-container
@@ -171,6 +176,10 @@ spec:
           envFrom:
             - configMapRef:
                 name: {{ include "appsmith.fullname" . }}
+            {{- if or (include "appsmith.bundledMongoCredentials" .) (include "appsmith.bundledRedisCredentials" .) }}
+            - secretRef:
+                name: {{ include "appsmith.fullname" . }}-bundled-connections
+            {{- end }}
             {{- if include "appsmith.sensitiveConfig" . }}
             - secretRef:
                 name: {{ include "appsmith.fullname" . }}-application-config
